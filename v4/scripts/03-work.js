@@ -2,7 +2,7 @@
    The projects stand on a turning ring, titles rise from behind a mask, each site loads onto its screen,
    and the next client's colour spreads from the cursor on the road. */
 (() => {
-  const { $, $$, motion, clamp, pinP, onScroll, go } = window.CM4, wk = $('#work'); if (!wk) return;
+  const { $, $$, motion, clamp, pinP, onScroll, go, yAt, settleTo } = window.CM4, wk = $('#work'); if (!wk) return;
   const sl = $$('.wp', wk), num = $('.wk-n b', wk), fill = $('.wk-fill', wk), curs = $('.wk-cur', wk), road = $('.wk-road', wk), wash = $('.wk-wash', wk), stage = $('.wk-stage', wk), n = sl.length, hold = .34;
   const C = sl.map(s => s.dataset.c), dark = sl.map(s => s.dataset.ink === 'dark');
   sl.forEach(s => s.style.setProperty('--c', s.dataset.c));
@@ -67,7 +67,8 @@
   addEventListener('resize', () => { measure(); draw(); });
   measure(); draw();
   /* Stops on the road, and the arrow keys */
-  const jump = i => { const r = wk.getBoundingClientRect(); go(r.top + scrollY + i / (n - 1) * (wk.offsetHeight - innerHeight)); };
+  const jump = i => go(yAt(wk, i / (n - 1)));
+  settleTo(wk, sl.map((_, i) => i / (n - 1)));
   $$('.wk-stops button', wk).forEach((b, i) => b.addEventListener('click', () => jump(i)));
   addEventListener('keydown', e => {
     if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || e.target.closest('input,textarea,select,dialog,.nw-shelf')) return;

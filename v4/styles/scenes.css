@@ -10,4 +10,4 @@
 .sn[data-green] .rip{border-color:var(--navy)}
 /* Mirrored stage: picture on the right, text on the left, so neighbouring chapters do not look alike */
 @media(min-width:901px){.sn.flip .sv-in{grid-template-columns:7.6fr 4.4fr}.sn.flip .sv-copy{order:2}.sn.flip .sv-art{order:1;margin-inline:0 auto}.sn.flip .sv-nav{order:3}}
-@media(max-width:900px){.motion .sn{--step:42svh}.sn .sv-list .d{font-size:clamp(1.8rem,7.8vw,2.4rem)}}
+@media(max-width:900px){.motion .sn{--step:46svh}.nw-sn[data-scene="2"]{--x:4%;--w:92%}.nw-sn[data-scene="1"]{--x:12%;--w:76%}.wy-sn[data-scene="2"]{--x:25%;--w:50%}.wy-sn[data-scene="4"]{--x:8%;--w:84%}.sn .sv-list .d{font-size:clamp(1.8rem,7.8vw,2.4rem)}}
