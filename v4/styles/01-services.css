@@ -14,6 +14,7 @@
 .sv-list p{color:var(--sub);margin-top:14px;max-width:25em}
 .sv-list ul{margin:18px 0 28px;font-weight:600}
 .sv-list li{display:flex;gap:12px;align-items:center;padding:4px 0}
+.sv-list .acts{gap:6px 22px}.sv-list .sv-more{color:inherit}
 .sv-list li::before{content:"";width:10px;height:10px;background:var(--green);flex:none;border-radius:2px}
 .sv[data-scene="5"] .sv-list li::before{background:var(--navy)}
 .sv-nav{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,1fr);border-top:2px solid color-mix(in srgb,var(--fg) 18%,transparent);margin-top:20px}

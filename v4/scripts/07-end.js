@@ -9,6 +9,7 @@
   f.addEventListener('change', sync); fill(); sync();
   // An item page can open the form on its own product
   const pre = window.CM4.orderPreset; if (pre && pre.item) { el.kind.value = 'منتج'; fill(pre.item); sync(); }
+  if (pre && pre.service) { el.kind.value = 'مشروع'; el.service.value = pre.service; sync(); }
   document.addEventListener('click', e => {
     const a = e.target.closest('a[href="#request"]'); if (!a) return; e.preventDefault();
     if (a.dataset.item) { el.kind.value = 'منتج'; fill(a.dataset.item); } else { el.kind.value = 'مشروع'; if (a.dataset.ask) el.service.value = a.dataset.ask; }
