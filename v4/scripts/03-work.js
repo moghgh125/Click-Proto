@@ -6,6 +6,8 @@
   const sl = $$('.wp', wk), num = $('.wk-n b', wk), fill = $('.wk-fill', wk), curs = $('.wk-cur', wk), road = $('.wk-road', wk), wash = $('.wk-wash', wk), stage = $('.wk-stage', wk), n = sl.length, hold = .34;
   const C = sl.map(s => s.dataset.c), dark = sl.map(s => s.dataset.ink === 'dark');
   sl.forEach(s => s.style.setProperty('--c', s.dataset.c));
+  // The project screens load while the visitor is still a few screens away, not at page load and not too late
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { $('img[loading=lazy]', wk).forEach(i => { i.loading = 'eager'; }); o.disconnect(); } }, { rootMargin: '250% 0px' }).observe(wk);
   if (!motion) { $('.wk-n', wk).hidden = true; return; }
   wk.classList.add('ring');
   num.innerHTML = sl.map((_, i) => `<i>${i + 1}</i>`).join('');
