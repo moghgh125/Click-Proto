@@ -93,6 +93,3 @@ main section:not(#film){position:relative;font-size:var(--t-b);line-height:1.85}
 
 /* iOS Safari enlarges text on its own when the phone is turned sideways; the type scale below is already responsive */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-/* Phone footer: the two contact columns may shrink and a long address or email wraps, so the page never scrolls sideways at 375px */
-@media(max-width:900px){.foot4 .ct{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.foot4 .ct li,.foot4 .ct a,.foot4 .ct-a{min-width:0}.foot4 .ct a>*:last-child,.foot4 .ct-a>*:last-child{min-width:0;overflow-wrap:anywhere}}
-@media(max-width:420px){.foot4 .ct li:has(a[href^="mailto"]){grid-column:1/-1}}
