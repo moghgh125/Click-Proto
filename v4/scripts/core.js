@@ -73,5 +73,16 @@ window.CM4 = (() => {
     measure();
     return { measure, apply };
   };
+  /* Warm-up: once the page (and the Hero) has loaded, fetch every section's images in page order, three at a time,
+     so they are already there when the visitor scrolls to them. Skipped when the visitor asked to save data. */
+  addEventListener('load', () => {
+    const c = navigator.connection; if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    const queue = $$('img[loading=lazy]').filter(i => !i.complete);
+    // always the image nearest to where the visitor is now, so a fast scroll is served first
+    const dist = i => { const r = (i.getBoundingClientRect().height ? i : i.closest('section') || i).getBoundingClientRect(); return r.top > innerHeight ? r.top - innerHeight : r.bottom < 0 ? -r.bottom : 0; };
+    const pick = () => { let b = -1, bd = Infinity; queue.forEach((i, k) => { const d = dist(i); if (d < bd) { bd = d; b = k; } }); return b < 0 ? null : queue.splice(b, 1)[0]; };
+    const next = () => { const i = pick(); if (!i) return; if (i.complete) return next(); const done = () => { i.removeEventListener('load', done); i.removeEventListener('error', done); next(); }; i.addEventListener('load', done); i.addEventListener('error', done); i.loading = 'eager'; };
+    setTimeout(() => { for (let k = 0; k < 3; k++) next(); }, 300);
+  });
   return { $, $$, motion, clamp, lerp, smooth, onScroll, topOf, span, pinP, yAt, seen, go, io, settleTo, morph };
 })();

@@ -5,7 +5,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const when = d => { const t = new Date(d + 'T00:00:00'); return isNaN(t) ? '' : new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long' }).format(t); };
   const read = () => { try { const l = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
-  const safe = i => /^(assets\/|data:image\/jpeg;base64,)/.test(i) ? esc(i) : 'assets/render/ring-green.jpg';
+  const safe = i => /^(assets\/|data:image\/jpeg;base64,)/.test(i) ? esc(i) : 'assets/render/ring-green.webp';
   let mine = read(), type = '';
   const all = () => [...mine, ...base].sort((a, b) => (b.stamp || 0) - (a.stamp || 0) || b.date.localeCompare(a.date));
   const card = (it, tag = 'li') => {
@@ -88,7 +88,7 @@
   });
 
   /* Publishing panel: a front-end trial, stored in this browser only */
-  let pic = ''; const stock = { product: 'assets/gen/counter.jpg', notice: 'assets/gen/megaphone.jpg', news: 'assets/photo/office.jpg' };
+  let pic = ''; const stock = { product: 'assets/gen/counter.webp', notice: 'assets/gen/megaphone.webp', news: 'assets/photo/office.webp' };
   const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
   const draft = () => ({ id: 'x', type: el.type.value, date: today(), image: pic || stock[el.type.value], title: el.title.value.trim() || 'العنوان يظهر هنا', summary: el.summary.value.trim() || 'السطر التعريفي يظهر هنا.', body: el.body.value.trim(), points: [] });
   const preview = () => { view.innerHTML = card(draft(), 'div'); view.inert = true; };
