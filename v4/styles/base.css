@@ -70,10 +70,15 @@ main section:not(#film){position:relative;font-size:var(--t-b);line-height:1.85}
   .f-g summary::after{content:"";width:12px;height:12px;border:solid #CFE6A8;border-width:0 2.5px 2.5px 0;rotate:45deg;margin:-6px 6px 0;transition:rotate .4s var(--ease),margin .4s var(--ease)}.f-g[open] summary::after{rotate:225deg;margin-top:6px}
   .f-g nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px;margin:0 0 14px}.f-g nav a{min-height:44px;width:auto}
   .f-ct{padding-top:24px}
-  .foot4 .ct{grid-template-columns:1fr 1fr;gap:10px}.foot4 .ct li:last-child{grid-column:1/-1}
+  .foot4 .ct{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.foot4 .ct li:nth-child(n+3){grid-column:1/-1}
   .foot4 .ct a,.foot4 .ct-a{width:auto;min-height:60px;background:rgb(255 255 255/.06);border-radius:16px;padding:10px 14px;font-size:.98rem;line-height:1.4}
   .f-end{flex-direction:column;align-items:flex-start;gap:4px;padding-top:18px}.f-up{order:-1;margin-bottom:6px}
 }
+/* Narrow phones (under 400px): the contact cards stack, as the phone number does not fit in half the width */
+@media(max-width:399px){.foot4 .ct{grid-template-columns:minmax(0,1fr)}.f-cta{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}.f-cta .btn{white-space:nowrap;padding:0 10px}}
+/* The page never pans sideways on a phone. body{overflow-x:clip} alone is handed up to the window, where Chrome on
+   Android still lets a slightly wide page be panned into the grey page colour; clipping on the root keeps it in place. */
+html{overflow-x:clip}
 .foot4 :focus-visible,.dark :focus-visible{outline-color:#fff}
 
 /* Page to page: a soft cross-fade, and the opened card's picture glides into the item page */
