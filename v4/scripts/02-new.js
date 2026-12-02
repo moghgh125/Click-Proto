@@ -1,20 +1,9 @@
-/* 02 Products and announcements: shop window, shelf, detail dialog, publishing trial */
+/* 02 Products and announcements: shop window, shelf, publishing trial. Cards open item.html; the list is new.html */
 (() => {
   const { $, $$, motion, go, topOf, scenes } = window.CM4, nw = $('#new'); if (!nw) return;
-  const KEY = 'cm4-items', base = window.CM_ITEMS || [], T = { product: 'منتج', notice: 'تعميم', news: 'خبر' };
-  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const when = d => { const t = new Date(d + 'T00:00:00'); return isNaN(t) ? '' : new Intl.DateTimeFormat('ar-SA-u-ca-gregory-nu-latn', { day: 'numeric', month: 'long' }).format(t); };
-  const read = () => { try { const l = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(l) ? l : []; } catch { return []; } };
-  const safe = i => /^(assets\/|data:image\/jpeg;base64,)/.test(i) ? esc(i) : 'assets/render/ring-green.webp';
+  const { KEY, T, esc, when, safe, read, card, url } = window.CM4.cat, base = window.CM_ITEMS || [];
   let mine = read(), type = '';
   const all = () => [...mine, ...base].sort((a, b) => (b.stamp || 0) - (a.stamp || 0) || b.date.localeCompare(a.date));
-  const card = (it, tag = 'li') => {
-    const k = T[it.type] ? it.type : 'product';
-    const acts = k === 'product'
-      ? `<a class="btn" href="#request" data-item="${esc(it.title)}">اطلب الآن</a><button type="button" class="link" data-open="${esc(it.id)}">التفاصيل<span class="sr">: ${esc(it.title)}</span></button>`
-      : `<button type="button" class="btn${k === 'news' ? ' white' : ''}" data-open="${esc(it.id)}">اقرأ المزيد<span class="sr">: ${esc(it.title)}</span></button>`;
-    return `<${tag} data-k="${k}" class="cd ${k}${it.fresh ? ' fresh' : ''}"><div class="cd-pic"><img src="${safe(it.image)}" loading="lazy" alt=""></div><div class="cd-t"><p class="cd-k"><b>${T[k]}</b><time>${when(it.date)}</time></p><h3>${esc(it.title)}</h3><p>${esc(it.summary)}</p><div class="acts">${acts}</div></div></${tag}>`;
-  };
   const shelf = $('.nw-shelf', nw), sn = $('.nw-sn', nw), tabs = $$('.nw-tabs button', nw), prev = $('.prev', nw), next = $('.next', nw);
   const edge = () => { const x = Math.abs(shelf.scrollLeft), m = shelf.scrollWidth - shelf.clientWidth - 4; prev.disabled = x < 4; next.disabled = x >= m; };
   let stage, shown = [];
@@ -24,7 +13,7 @@
   const colours = () => shown.map((i, k) => i.type === 'notice' ? { bg: '#8FB955', green: true } : i.type === 'news' ? { bg: '#272E4A', ink: 'light' } : { bg: TINT[k % 3] });
   const window3 = l => {
     shown = pick(l);
-    $('.sv-list', sn).innerHTML = shown.map((i, k) => `<article class="${k ? '' : 'on'}"><h3 class="d">${esc(i.title)}</h3><p>${esc(i.summary)}</p><ul>${(i.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul><div class="acts">${i.type === 'product' ? `<a class="btn" href="#request" data-item="${esc(i.title)}">اطلب الآن</a><button type="button" class="link" data-open="${esc(i.id)}">التفاصيل</button>` : `<button type="button" class="btn${i.type === 'news' ? ' white' : ''}" data-open="${esc(i.id)}">اقرأ المزيد</button>`}</div></article>`).join('');
+    $('.sv-list', sn).innerHTML = shown.map((i, k) => `<article class="${k ? '' : 'on'}"><h3 class="d">${esc(i.title)}</h3><p>${esc(i.summary)}</p><ul>${(i.points || []).map(p => `<li>${esc(p)}</li>`).join('')}</ul><div class="acts">${i.type === 'product' ? `<a class="btn" href="#request" data-item="${esc(i.title)}">اطلب الآن</a><a class="link" href="${esc(url(i))}">التفاصيل</a>` : `<a class="btn${i.type === 'news' ? ' white' : ''}" href="${esc(url(i))}">اقرأ المزيد</a>`}</div></article>`).join('');
     $('.mf', sn).innerHTML = shown.map((i, k) => `<div class="ly${k ? '' : ' on'}"><img src="${safe(i.image)}" alt=""></div>`).join('');
     $('.nw-st', sn).innerHTML = shown.map((i, k) => `<div class="st${k ? '' : ' on'}"><p class="push"><img src="assets/fav.svg" width="326" height="327" alt=""><span><b>${T[i.type]} جديد</b>${when(i.date)}</span></p></div>`).join('');
     $('.sv-nav', sn).innerHTML = shown.map(i => `<li><button type="button">${esc(i.title)}</button></li>`).join('');
@@ -33,7 +22,7 @@
   const match = c => !type || c.dataset.k === type;
   const draw = () => {
     const l = all(), n = l.find(i => i.type === 'notice'), strip = $('.nw-notice', nw);
-    strip.hidden = !n; if (n) { $('a', strip).textContent = n.title; $('a', strip).dataset.open = n.id; $('time', strip).textContent = when(n.date); }
+    strip.hidden = !n; if (n) { $('a', strip).textContent = n.title; $('a', strip).href = url(n); $('time', strip).textContent = when(n.date); }
     shelf.innerHTML = l.map(i => card(i)).join(''); $$('.cd', shelf).forEach(c => { c.hidden = !match(c); }); shelf.style.minHeight = ''; shelf.scrollTo({ left: 0, behavior: 'instant' }); edge();
   };
   window3(all()); draw();
@@ -79,13 +68,8 @@
   new IntersectionObserver((es, o) => es.forEach(e => { if (!e.isIntersecting) return; o.disconnect(); shelf.classList.add('in'); if (!motion) return; $$('.cd', shelf).filter(c => !c.hidden).forEach(reveal); bar.animate([{ opacity: 0, transform: 'translate3d(0,24px,0)' }, { opacity: 1, transform: 'none' }], { duration: 800, easing: OUT }); setTimeout(() => pill(true), 700); }), { threshold: .12 }).observe(shelf);
 
   /* Dialogs */
-  const dlI = $('.dl-item', nw), dlP = $('.dl-pub', nw), form = $('.pb', nw), view = $('.pb-card', nw), toast = $('.toast', nw), el = form.elements;
+  const dlP = $('.dl-pub', nw), form = $('.pb', nw), view = $('.pb-card', nw), toast = $('.toast', nw), el = form.elements;
   $$('.dl', nw).forEach(d => { $('.x', d).addEventListener('click', () => d.close()); d.addEventListener('click', e => { if (e.target === d || e.target.closest('a[href="#request"]')) d.close(); }); });
-  nw.addEventListener('click', e => {
-    const b = e.target.closest('[data-open]'); if (!b) return; e.preventDefault(); const it = all().find(i => i.id === b.dataset.open); if (!it) return;
-    $('.dl-body', dlI).innerHTML = `<figure><img src="${safe(it.image)}" alt=""></figure><div><p class="cd-k"><b>${T[it.type]}</b><time>${when(it.date)}</time></p><h2 class="h" id="dlT">${esc(it.title)}</h2><p>${esc(it.body || it.summary)}</p>${(it.points || []).length ? `<ul>${it.points.map(p => `<li>${esc(p)}</li>`).join('')}</ul>` : ''}<a class="btn" href="#request" data-item="${esc(it.title)}">${it.type === 'product' ? 'اطلب الآن' : 'اسأل عنه'}</a></div>`;
-    dlI.showModal();
-  });
 
   /* Publishing panel: a front-end trial, stored in this browser only */
   let pic = ''; const stock = { product: 'assets/gen/counter.webp', notice: 'assets/gen/megaphone.webp', news: 'assets/photo/office.webp' };
