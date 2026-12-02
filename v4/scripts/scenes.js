@@ -4,7 +4,7 @@ window.CM4.scenes = (sn, colours, section) => {
   const { $, $$, motion, go, yAt, pinP, seen, onScroll, settleTo } = window.CM4; const stop = { el: sn, points: [] }; let added = false; let cur = -1, art, ly, st, nb, hand, C, mo;
   const set = i => {
     if (i === cur) return; const first = cur < 0; cur = i; const c = C[i];
-    sn.dataset.scene = i; mo.apply(i, first); sn.style.setProperty('--bg', c.bg); sn.style.setProperty('--fg', c.ink === 'light' ? '#fff' : '#272E4A'); sn.style.setProperty('--sub', c.ink === 'light' ? '#C9CEDB' : c.green ? '#272E4A' : '#4A5068'); sn.toggleAttribute('data-green', !!c.green);
+    sn.dataset.scene = i; mo.apply(i, first); const nv = $('.sv-nav', sn); if (nv) nv.dataset.at = `${i + 1} / ${C.length}`; sn.style.setProperty('--bg', c.bg); sn.style.setProperty('--fg', c.ink === 'light' ? '#fff' : '#272E4A'); sn.style.setProperty('--sub', c.ink === 'light' ? '#C9CEDB' : c.green ? '#272E4A' : '#4A5068'); sn.toggleAttribute('data-green', !!c.green);
     [art, ly, st].forEach(l => l.forEach((x, k) => x.classList.toggle('on', k === i)));
     art.forEach((x, k) => { x.inert = k !== i; }); nb.forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
     if (!first) { hand.classList.remove('tap'); void hand.offsetWidth; hand.classList.add('tap'); }
