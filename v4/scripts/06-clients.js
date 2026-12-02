@@ -13,11 +13,12 @@
   const OUT = 'cubic-bezier(.16,1,.3,1)', HOLD = 6500, inv = c => c.img.includes('sahlsaned') ? ' class="inv"' : '';
   const Q = '<svg viewBox="0 0 48 36" aria-hidden="true"><path d="M0 36V20C0 8 7 1 19 0v8c-6 1-9 4-9 10h9v18Zm27 0V20C27 8 34 1 46 0v8c-6 1-9 4-9 10h9v18Z"/></svg>';
   wall.innerHTML = C.map((c, i) => `<li><button${inv(c)} aria-pressed="${!i}" aria-label="${c.n}"><img src="assets/logos/${c.img}" loading="lazy" alt=""></button></li>`).join('') + `<li class="hand" aria-hidden="true">${$('.sv .hand').innerHTML}</li>`;
+  const slug = id => { const p = (window.CM_PROJECTS || []).find(x => x.id === id); return p ? `work/${p.slug}.html` : 'work/index.html'; };
   const b = $$('button', wall), hand = $('.hand', wall), inner = $('.cl-in', box), wash = $('.cl-wash', box), prog = $('.cl-prog i', box), play = $('.cl-play', box);
   let now = -1, auto = motion, inView = false, paused = false, t0 = 0, held = 0;
 
   const point = i => { const x = b[i].parentNode; hand.style.setProperty('--hx', x.offsetLeft + x.offsetWidth * .07 + "px"); hand.style.setProperty("--hy", x.offsetTop + x.offsetHeight * .8 + 'px'); };
-  const html = c => `<div class="cl-who"><figure${inv(c)}><img src="assets/logos/${c.img}" alt=""></figure><p><strong class="s">${c.n}</strong><br><span>${c.sector}</span></p></div><blockquote>${Q}<p>${(c.quote || 'هنا كلمات العميل كما قالها: ما الذي كان يحتاجه، وما الذي تغيّر بعد العمل معنا.').split(' ').map(w => `<span>${w}</span>`).join(' ')}</p><footer>${c.by || 'نموذج تصميم. يُنشر رأي العميل واسمه بعد موافقته.'}</footer></blockquote><div class="cl-did"><span>ما بنيناه</span><ul>${c.did.map(d => `<li>${d}</li>`).join('')}</ul><a class="link" href="https://clickandmore.sa/portfolio/${c.id}" target="_blank" rel="noopener">صفحة المشروع<span class="sr">: ${c.n}</span></a></div>`;
+  const html = c => `<div class="cl-who"><figure${inv(c)}><img src="assets/logos/${c.img}" alt=""></figure><p><strong class="s">${c.n}</strong><br><span>${c.sector}</span></p></div><blockquote>${Q}<p>${(c.quote || 'هنا كلمات العميل كما قالها: ما الذي كان يحتاجه، وما الذي تغيّر بعد العمل معنا.').split(' ').map(w => `<span>${w}</span>`).join(' ')}</p><footer>${c.by || 'نموذج تصميم. يُنشر رأي العميل واسمه بعد موافقته.'}</footer></blockquote><div class="cl-did"><span>ما بنيناه</span><ul>${c.did.map(d => `<li>${d}</li>`).join('')}</ul><a class="link" href="${slug(c.id)}">صفحة المشروع<span class="sr">: ${c.n}</span></a></div>`;
   const a = (el, k, o) => el && el.animate(k, { easing: OUT, fill: 'backwards', ...o });
 
   /* The logo leaves its tile and lands in the panel */
