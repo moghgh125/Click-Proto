@@ -1,0 +1,49 @@
+/* من نحن (about/index.html). The opening reuses styles/05-about.css. */
+.pa .ab .crumb{margin-bottom:4px}
+.pa .ab-a h1{font-size:clamp(3rem,6.4vw,6rem);line-height:1.3}
+/* Story */
+.ab-story{display:grid;grid-template-columns:6fr 6fr;gap:clamp(32px,5vw,88px);align-items:start}
+.ab-story .d{font-size:clamp(2rem,3.4vw,3.2rem);line-height:1.45}
+.ab-story .ib-lead+.ib-lead{margin-top:18px}
+/* Numbers, counted from the site's own data */
+.ab-num{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+.ab-num a{display:flex;flex-direction:column;gap:6px;height:100%;background:#F6F4F0;border-radius:24px;padding:clamp(22px,2.4vw,34px);transition:background-color .4s,transform .5s var(--ease)}
+.ab-num li:first-child a{background:var(--navy);color:#fff}.ab-num li:nth-child(2) a{background:var(--green)}
+.ab-num b{font-size:clamp(3rem,5vw,4.6rem);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.ab-num span{font-weight:600}
+@media(hover:hover){.ab-num a:hover{transform:translateY(-5px)}}
+.motion .ab-num li{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .9s var(--ease)}.motion .ab-num.in li{opacity:1;transform:none}
+.motion .ab-num.in li:nth-child(2){transition-delay:.1s}.motion .ab-num.in li:nth-child(3){transition-delay:.2s}.motion .ab-num.in li:nth-child(4){transition-delay:.3s}
+/* What we do */
+.ab-do{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:26px}
+.ab-do a{display:flex;flex-direction:column;gap:6px;height:100%}
+.ab-do figure{aspect-ratio:1;border-radius:24px;overflow:hidden;background:#E6EBF2;margin-bottom:12px}
+.ab-do img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.ab-do b{font-size:clamp(1.6rem,2.4vw,2.2rem);line-height:1.3}
+.ab-do span:not(.link){color:var(--slate)}.ab-do .link{margin-top:auto;width:fit-content}
+@media(hover:hover){.ab-do a:hover img{transform:scale(1.06)}}
+.motion .ab-do li:nth-child(2){transition-delay:.1s}.motion .ab-do li:nth-child(3){transition-delay:.2s}.motion .ab-do li:nth-child(4){transition-delay:.3s}
+/* Commitments */
+.ab-why{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);margin-top:26px}
+.ab-why li{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;aspect-ratio:.72;border-radius:24px;overflow:hidden;padding:20px;color:#fff;isolation:isolate}
+.ab-why img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.ab-why li::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgb(24 30 54/.92),rgb(24 30 54/.55) 40%,transparent 75%)}
+.ab-why b{font-size:1.6rem;color:#CFE6A8;font-weight:800}.ab-why span{font-weight:600;font-size:1.08rem;line-height:1.55}
+@media(hover:hover){.ab-why li:hover img{transform:scale(1.07)}}
+.motion .ab-why li:nth-child(2){transition-delay:.08s}.motion .ab-why li:nth-child(3){transition-delay:.16s}.motion .ab-why li:nth-child(4){transition-delay:.24s}.motion .ab-why li:nth-child(5){transition-delay:.32s}
+/* Clients: a strip that moves slowly; it stops under the pointer, and stands still for reduced motion */
+.ab-cl{padding-bottom:var(--sec)}
+.ab-mq{overflow:hidden;margin-top:24px;-webkit-mask:linear-gradient(to left,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(to left,transparent,#000 8%,#000 92%,transparent)}
+.ab-mq ul{display:flex;gap:14px;width:max-content;padding-block:6px}
+.motion .ab-mq ul{animation:mq 46s linear infinite}.ab-mq:hover ul,.ab-mq:focus-within ul{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(50%)}}
+.ab-mq a{display:grid;place-items:center;width:200px;height:110px;background:#F6F4F0;border-radius:18px;padding:18px;transition:background-color .3s}
+.ab-mq a:hover{background:#E9F0DD}.ab-mq img{max-width:100%;max-height:64px;object-fit:contain;mix-blend-mode:multiply}
+html:not(.motion) .ab-mq{overflow-x:auto}
+@media(max-width:1100px){.ab-why{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:900px){
+  .ab-story{grid-template-columns:1fr;gap:16px}
+  .ab-num{grid-template-columns:1fr 1fr}.ab-do{grid-template-columns:1fr 1fr}
+  .ab-why{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:64%;overflow-x:auto;scrollbar-width:none;margin-inline:calc(var(--m)*-1);padding:0 var(--m) 6px}
+  .ab-mq a{width:150px;height:90px}
+}

@@ -84,5 +84,11 @@ window.CM4 = (() => {
     const next = () => { const i = pick(); if (!i) return; if (i.complete) return next(); const done = () => { i.removeEventListener('load', done); i.removeEventListener('error', done); next(); }; i.addEventListener('load', done); i.addEventListener('error', done); i.loading = 'eager'; };
     setTimeout(() => { for (let k = 0; k < 3; k++) next(); }, 300);
   });
+  /* Footer: on phones the link groups fold, so the contact buttons and details are not pushed far down; on wider screens they stay open */
+  const narrow = matchMedia('(max-width:900px)');
+  const fold = () => $$('.f-g').forEach(d => { d.open = !narrow.matches; });
+  fold(); narrow.addEventListener('change', fold);
+  $$('.f-g summary').forEach(x => x.addEventListener('click', e => { if (!narrow.matches) e.preventDefault(); }));
+  $$('.f-up').forEach(a => a.addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: motion ? 'smooth' : 'auto' }); }));
   return { $, $$, motion, clamp, lerp, smooth, onScroll, topOf, span, pinP, yAt, seen, go, io, settleTo, morph };
 })();
