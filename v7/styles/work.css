@@ -1,0 +1,86 @@
+/* أعمالنا: work/index.html and work/<slug>.html. Cards and "other services" come from services.css. */
+
+/* ---------- The list ---------- */
+.wl{padding-bottom:var(--sec)}
+/* The filter panel: search and total, then one labelled row for sector and one for service */
+.wf{display:grid;background:#F6F4F0;border-radius:28px;padding:clamp(20px,2.4vw,32px);margin-bottom:clamp(28px,3.4vw,48px)}
+.wf-top{display:flex;align-items:center;gap:16px 28px;padding-bottom:6px}
+.wf-q{position:relative;flex:1;display:flex;align-items:center}
+.wf-q>svg{position:absolute;inset-inline-start:20px;width:22px;fill:none;stroke:var(--navy);stroke-width:2.2;stroke-linecap:round;pointer-events:none}
+.wf-q input{width:100%;min-height:62px;font:inherit;font-size:1.08rem;color:var(--navy);background:#fff;border:0;border-radius:99px;padding-inline:56px 60px;box-shadow:inset 0 0 0 1.5px #CDD2DC;transition:box-shadow .3s}
+.wf-q input::placeholder{color:#6B7183}.wf-q input:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}
+.wf-q input:focus{outline:none;box-shadow:inset 0 0 0 2.5px var(--navy),0 0 0 5px rgb(143 185 85/.35)}
+.wf-q input::-webkit-search-cancel-button{display:none}
+.wf-x{position:absolute;inset-inline-end:9px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#EEF1F5;transition:background-color .3s}.wf-x:hover{background:#DFE5EC}
+.wf-x svg,.wf-tags svg{width:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.wf-count{display:flex;align-items:baseline;gap:8px;flex:none;color:var(--slate);font-weight:600}
+.wf-count b{font-size:2.4rem;font-weight:800;color:var(--navy);line-height:1;font-variant-numeric:tabular-nums}
+.wf-g{display:grid;grid-template-columns:5.5em 1fr;align-items:center;gap:16px;margin-top:18px;padding-top:18px;border-top:1px solid #E4E1DA}
+.wf-l{font-weight:700;color:var(--navy)}
+.wf-row button em{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 7px;margin-inline-start:9px;border-radius:99px;background:rgb(39 46 74/.08);font-style:normal;font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;transition:background-color .3s}
+.wf .nw-tabs button{background:#fff;padding:0 18px 0 12px;padding-inline:20px 12px}.wf .nw-tabs button:hover{background:#E9ECF1}
+.wf .nw-tabs button[aria-pressed=true]{background:none}.wf .nw-tabs button[aria-pressed=true] em{background:rgb(255 255 255/.2)}
+.wl-svc{display:flex;flex-wrap:wrap;gap:8px}
+.wl-svc button{display:inline-flex;align-items:center;min-height:44px;padding-inline:18px 10px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #D6D9E0;font-weight:600;font-size:.98rem;transition:background-color .3s,color .3s,box-shadow .3s,scale .4s var(--ease)}.wl-svc button:active{scale:.94}
+.wl-svc button:hover{box-shadow:inset 0 0 0 1.5px var(--navy)}.wl-svc button[aria-pressed=true]{background:var(--green);box-shadow:none;font-weight:700}.wl-svc button[aria-pressed=true] em{background:rgb(39 46 74/.14)}
+.wf-row button:disabled{opacity:.38;cursor:not-allowed;box-shadow:inset 0 0 0 1.5px #E1E3E8}.wf-row button:disabled:hover{background:#fff}
+/* What is applied, each with its own way out */
+.wf-on{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:18px;padding-top:16px;border-top:1px solid #E4E1DA}
+.wf-tags{display:flex;flex-wrap:wrap;gap:8px}
+.wf-tags button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding-inline:16px 12px;border-radius:99px;background:var(--navy);color:#fff;font-weight:600;font-size:.95rem;transition:background-color .3s}.wf-tags button:hover{background:#3A4266}
+.wf-clear.link{margin-inline-start:auto;font-weight:700}
+.wf-empty{display:grid;justify-items:center;gap:18px;text-align:center;padding:40px 0 var(--sec)}.wf-empty p{font-size:var(--t-s);color:var(--slate)}
+.wl-grid{margin-top:4px}
+.pj-poster{width:100%;height:100%;object-fit:cover}
+.motion .wl-grid:not(.in) .pj{opacity:0}
+
+/* ---------- One project: the room takes the client's colour ---------- */
+.wh{background:var(--c);color:#fff;--fg:#fff;--sub:#E2E7EE;--acc:#CFE6A8}
+.wh.dk{color:var(--navy);--fg:var(--navy);--sub:#3B3A44;--acc:var(--navy)}
+.wh.lt :focus-visible{outline-color:#fff}
+.wh-in{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,88px);align-items:center;padding-block:clamp(32px,5vw,80px) clamp(64px,8vw,120px)}
+.wh-copy .d{font-size:clamp(2.3rem,4.2vw,4rem);line-height:1.32;margin:6px 0 14px}
+.wh .sp-k{margin-top:18px;color:var(--acc)}
+.wh-desc{font-size:var(--t-s);line-height:1.7;color:var(--sub);max-width:26em}
+.wh-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.wh-tags a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 45%,transparent);font-weight:600;font-size:.98rem;transition:background-color .3s,color .3s}
+.wh-tags a:hover{background:var(--fg);color:var(--c)}
+.wh-acts{margin-top:26px;gap:6px 24px}.wh-acts .link{color:inherit}
+.wh.lt .wh-acts .btn{background:#fff;color:var(--navy)}.wh.lt .wh-acts .btn:hover{background:var(--green)}
+.wh .it-share{margin-top:24px}
+.wh .sh:hover{background:var(--fg);color:var(--c)}
+.wh-art{position:relative;padding-inline-end:9%}
+.wh-art .laptop{width:92%;margin-inline-start:auto}.wh-art .laptop .pan{transform:none}
+.motion .wh-art .laptop .pan{animation:whpan 18s ease-in-out 2.4s infinite alternate}
+@keyframes whpan{0%,12%{transform:none}88%,100%{transform:translateY(-58%)}}
+.wh-art .browser{width:100%}
+.wh-art.with-phone .phone{position:absolute;width:22%;right:0;bottom:-12%}
+.wh-art .poster{border-radius:14px;overflow:hidden;box-shadow:0 44px 80px rgb(20 26 50/.3)}.wh-art .poster img{display:block;width:100%}
+.wh-logo{display:grid;place-items:center;aspect-ratio:1.5;background:#fff;border-radius:26px;box-shadow:0 44px 80px rgb(20 26 50/.28)}
+.wh-logo img{max-width:52%;max-height:52%;object-fit:contain}.wh-logo b{font-size:clamp(1.6rem,2.6vw,2.4rem);color:var(--navy);padding:24px;text-align:center}
+.wh-art .hand{--hx:24%;--hy:70%;z-index:3}
+/* The work: need and what was built */
+.wd{display:grid;grid-template-columns:5fr 7fr;gap:clamp(32px,5vw,88px);align-items:start}
+.wd.one{grid-template-columns:1fr}.wd.one .sp-dl{grid-template-columns:repeat(3,1fr)}
+.wd-built .sp-dl{margin-top:18px}
+/* On a computer and a phone */
+.wg-row{position:relative;display:grid;grid-template-columns:1fr;margin-top:26px;padding-inline-end:12%}
+.wg-row .browser .scr{aspect-ratio:16/9}.wg-row .browser .scr img{height:100%;object-fit:cover;object-position:top}
+.wg-row .phone{position:absolute;width:18%;right:0;bottom:-8%}
+.wpg .sp-other{padding-top:calc(var(--sec) + 20px)}
+.wpg>.sp-sec:last-child{padding-bottom:var(--sec)}
+
+@media(max-width:900px){
+  .wh-in{grid-template-columns:1fr;gap:30px;padding-top:16px}.wh-art{order:-1;padding-inline-end:6%}
+  .wh-copy .d{font-size:clamp(2rem,8.4vw,2.8rem)}.wh .sp-k{margin-top:0}
+  .wd{grid-template-columns:1fr;gap:16px}.wd.one .sp-dl{grid-template-columns:1fr}
+  .wf{margin-inline:calc(var(--m)*-.5);padding:18px 16px 14px;border-radius:24px;gap:0}
+  .wf-top{flex-direction:column;align-items:stretch;gap:10px;padding-bottom:4px}.wf-q input{min-height:56px;font-size:1rem}
+  .wf-count{gap:6px}.wf-count b{font-size:1.5rem}
+  .wf-g{grid-template-columns:1fr;gap:6px;padding-top:14px;margin-top:12px}
+  .wf-row{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin-inline:-16px;padding:2px 16px 8px;-webkit-mask:linear-gradient(to left,transparent,#000 18px,#000 calc(100% - 32px),transparent);mask:linear-gradient(to left,transparent,#000 18px,#000 calc(100% - 32px),transparent)}
+  .wf-row::-webkit-scrollbar{display:none}.wf-row button{white-space:nowrap;flex:none}
+  .wf .nw-tabs{padding-bottom:26px;margin-bottom:-18px}
+  .wf-on{margin-top:12px;padding-top:14px}.wf-on .wf-l{flex:1 1 100%}.wf-tags{flex:1 1 100%}.wf-clear.link{margin-inline-start:0}
+  .wg-row{padding-inline-end:10%}.wg-row .phone{width:24%}
+}

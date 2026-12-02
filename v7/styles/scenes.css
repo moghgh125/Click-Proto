@@ -1,0 +1,13 @@
+/* Scene language shared with 01 Services: one frame that changes shape, a background that changes colour, text that swaps, a cursor that clicks.
+   A .sn block is a pinned stage. scripts/scenes.js sets data-scene and the colours; each section sets its frame shapes. */
+.sn{--bg:#fff;--fg:var(--navy);--sub:var(--slate);--x:0%;--y:6%;--w:100%;--h:84%;--rd:20px;--bz:0 0 0 0 #151a2b;--hx:40%;--hy:70%;position:relative;background:var(--bg);color:var(--fg);transition:background-color .9s var(--ease),color .6s}
+.motion .sn{height:calc(100svh + (var(--n,3) - 1)*var(--step,46svh))}
+.sn .sv-list .d{font-size:clamp(2.2rem,3.8vw,3.6rem);max-width:8.4em}
+.sn .sv-list .link{color:inherit}
+.sn .sv-nav{grid-template-columns:repeat(var(--n,3),1fr)}
+.sn .sv-nav button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-inline-end:14px}.sn .sv-nav button::before{top:0}
+.sn[data-green] .sv-list li::before{background:var(--navy)}.sn[data-green] .hand .cur{fill:var(--navy)}
+.sn[data-green] .rip{border-color:var(--navy)}
+/* Mirrored stage: picture on the right, text on the left, so neighbouring chapters do not look alike */
+@media(min-width:901px){.sn.flip .sv-in{grid-template-columns:7.6fr 4.4fr}.sn.flip .sv-copy{order:2}.sn.flip .sv-art{order:1;margin-inline:0 auto}.sn.flip .sv-nav{order:3}}
+@media(max-width:900px){.motion .sn{--step:46svh}.nw-sn[data-scene="2"]{--x:4%;--w:92%}.nw-sn[data-scene="1"]{--x:12%;--w:76%}.nw-sn[data-scene="2"]{--hx:66%;--hy:30%}.wy-sn[data-scene="2"]{--x:25%;--w:50%}.wy-sn[data-scene="4"]{--x:8%;--w:84%}.sn .sv-list .d{font-size:clamp(1.8rem,7.8vw,2.4rem)}}
