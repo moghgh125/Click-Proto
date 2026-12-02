@@ -1,7 +1,8 @@
-/* 02 Products and announcements: shop window, shelf, publishing trial. Cards open item.html; the list is new.html */
+/* 02 Products, announcements and news on the home page: shop window, shelf, publishing trial.
+   Cards open each item's own page; "كل …" opens the list page of the chosen type. */
 (() => {
   const { $, $$, motion, go, topOf, scenes } = window.CM4, nw = $('#new'); if (!nw) return;
-  const { KEY, T, esc, when, safe, read, card, url } = window.CM4.cat, base = window.CM_ITEMS || [];
+  const { KEY, T, esc, when, safe, read, card, url, list } = window.CM4.cat, base = window.CM_ITEMS || [];
   let mine = read(), type = '';
   const all = () => [...mine, ...base].sort((a, b) => (b.stamp || 0) - (a.stamp || 0) || b.date.localeCompare(a.date));
   const shelf = $('.nw-shelf', nw), sn = $('.nw-sn', nw), tabs = $$('.nw-tabs button', nw), prev = $('.prev', nw), next = $('.next', nw);
@@ -37,7 +38,8 @@
     s.setProperty('--hx', b.offsetLeft + b.offsetWidth * .14 + 'px'); s.setProperty('--hy', b.offsetTop + b.offsetHeight * .72 + 'px');
     if (tap) { hand.classList.remove('tap'); void hand.offsetWidth; hand.classList.add('tap'); }
   };
-  const mark = t => { type = t; tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); };
+  const allLink = $('.nw-all-link', nw), ALL = { '': ['كل المنتجات', 'product'], product: ['كل المنتجات', 'product'], notice: ['كل الإعلانات', 'notice'], news: ['كل الأخبار', 'news'] };
+  const mark = t => { type = t; tabs.forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); allLink.textContent = ALL[t][0]; allLink.href = list(ALL[t][1]); };
   const reveal = (c, i) => {
     c.animate([{ opacity: 0, transform: 'translate3d(-90px,40px,0) rotate(-3deg) scale(.94)' }, { opacity: 1, transform: 'none' }], { duration: 950, delay: i * 95, easing: OUT, fill: 'backwards' });
     const p = $('.cd-pic', c); p.animate([{ clipPath: 'inset(100% 18% 0 18% round 140px 140px 0 0)' }, { clipPath: 'inset(0 0 0 0 round 0)' }], { duration: 1100, delay: 80 + i * 95, easing: OUT, fill: 'backwards' });
@@ -91,7 +93,7 @@
   addEventListener('hashchange', viaHash); viaHash();
   form.addEventListener('submit', e => {
     e.preventDefault(); const a = bad('title'), b = bad('summary'); if (a || b) return (a ? el.title : el.summary).focus();
-    const it = { ...draft(), id: 'm' + Date.now(), stamp: Date.now() }; mine.unshift(it); const kept = save();
+    const it = { ...draft(), id: 'm' + Date.now(), stamp: Date.now(), trial: true }; mine.unshift(it); const kept = save();
     dlP.close(); form.reset(); pic = ''; $('.file b', form).textContent = 'اختر صورة من جهازك'; it.fresh = true; window3(all()); filter(''); delete it.fresh;
     go(topOf($('.nw-bar', nw)) - innerHeight * .16); say(kept ? 'نُشر، ويظهر الآن في الواجهة' : 'نُشر مؤقتًا: الصورة أكبر من مساحة التجربة');
   });
