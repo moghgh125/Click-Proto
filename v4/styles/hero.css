@@ -62,7 +62,9 @@ html[lang=en] .ch h1,html[lang=en] .ch h2{font-size:clamp(2.8rem,5.5vw,6.2rem)}
   .rail{inset-inline-end:12px;top:32%;height:28vh}.rail button{visibility:hidden}.rail span{display:none}.rail button::after{width:8px}.rail button.on::after{width:16px}
   .play{bottom:auto;top:74px;inset-inline-end:20px;min-height:44px;padding:0 18px;font-size:.95rem}
 }
-@media(max-height:720px){.ch h1,.ch h2,html[lang=en] .ch h1,html[lang=en] .ch h2{font-size:clamp(2.4rem,11vh,6rem)}}
+/* Short laptop screens only. On phones the visible page is often under 720px tall (browser bars), and this
+   height-based size made the headline ~1.7x bigger there; phones keep the width-based size above. (2026-12-03) */
+@media(min-width:901px) and (max-height:720px){.ch h1,.ch h2,html[lang=en] .ch h1,html[lang=en] .ch h2{font-size:clamp(2.4rem,11vh,6rem)}}
 /* Calm version: no pinning, no WebGL, still images */
 html:not(.motion) .stage{height:auto;overflow:visible;padding-bottom:60px}html:not(.motion) .canvas-box,html:not(.motion) .veil{display:none}
 html:not(.motion) .ch{position:relative;inset:auto;top:auto;width:auto;padding:110px var(--gut) 0}html:not(.motion) .still{display:block;width:100%;height:auto;margin-top:30px;border-radius:8px}
