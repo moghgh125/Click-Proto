@@ -238,7 +238,7 @@ html:not(.motion) .pr-in{padding-block:clamp(48px,6vw,80px)}
 .pa-dash .kp>div:first-child b{color:var(--g600)}
 .pa-dash .ch{min-height:0}.pa-dash svg{width:100%;height:100%;display:block}
 .pa-dash .ar{fill:rgb(143 185 85/.16);opacity:0;transition:opacity .8s .5s}
-.pa-dash .li{fill:none;stroke:var(--green);stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease) .3s}
+.pa-dash .li{fill:none;stroke:var(--green);stroke-width:2.5;vector-effect:non-scaling-stroke;clip-path:inset(0 0 0 100%);transition:clip-path 1.6s var(--ease) .3s}
 
 /* states */
 [data-s="0"] .pa-url b:nth-child(1),[data-s="1"] .pa-url b:nth-child(2),[data-s="2"] .pa-url b:nth-child(3),[data-s="3"] .pa-url b:nth-child(4),[data-s="4"] .pa-url b:nth-child(5){opacity:1;transform:none;transition-delay:.15s}
@@ -256,7 +256,7 @@ html:not(.motion) .pr-in{padding-block:clamp(48px,6vw,80px)}
 .pa-code .cd i:nth-child(2){transition-delay:.15s}.pa-code .cd i:nth-child(3){transition-delay:.3s}.pa-code .cd i:nth-child(4){transition-delay:.45s}.pa-code .cd i:nth-child(5){transition-delay:.6s}.pa-code .cd i:nth-child(6){transition-delay:.75s}.pa-code .cd i:nth-child(7){transition-delay:.9s}
 [data-s="3"] .s-im img,[data-s="4"] .s-im img{opacity:1;transform:none}
 [data-s="4"] .pa-site{filter:saturate(.6);transform:translateY(-6%) scale(.96)}
-[data-s="4"] .pa-dash .li{stroke-dashoffset:0}[data-s="4"] .pa-dash .ar{opacity:1}
+[data-s="4"] .pa-dash .li{clip-path:inset(0)}[data-s="4"] .pa-dash .ar{opacity:1}
 
 /* the brand cursor walks to what matters in each step and taps it */
 .pa .hand{position:absolute;left:var(--hx);top:var(--hy);width:clamp(34px,3.4vw,50px);z-index:3;pointer-events:none;transition:left 1s var(--ease),top 1s var(--ease)}
